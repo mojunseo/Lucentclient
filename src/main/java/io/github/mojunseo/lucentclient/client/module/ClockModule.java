@@ -23,10 +23,23 @@ public class ClockModule extends HudModule {
 		super("clock", false, 0.5F, 0.0F);
 	}
 
+	private String cachedText = "";
+	private String cachedPattern = "";
+	private long cachedSecond = -1;
+	private DateTimeFormatter formatter;
+
+	/** The time as shown; formatted at most once a second, since the HUD asks for it every frame. */
 	private String text() {
 		String pattern = (format.get().equals("12h") ? "h:mm" : "HH:mm") + (showSeconds.enabled() ? ":ss" : "")
 				+ (format.get().equals("12h") ? " a" : "");
-		return LocalTime.now().format(DateTimeFormatter.ofPattern(pattern, Locale.ROOT));
+		long second = System.currentTimeMillis() / 1000;
+		if (second != cachedSecond || !pattern.equals(cachedPattern)) {
+			if (!pattern.equals(cachedPattern)) formatter = DateTimeFormatter.ofPattern(pattern, Locale.ROOT);
+			cachedPattern = pattern;
+			cachedSecond = second;
+			cachedText = LocalTime.now().format(formatter);
+		}
+		return cachedText;
 	}
 
 	@Override

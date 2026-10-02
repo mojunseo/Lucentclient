@@ -21,10 +21,10 @@ for build in "${builds[@]}"; do
       case "$(basename "$jar")" in lucentclient-*|fabric-api-*) ;; *) cp "$jar" run/mods/ ;; esac
     done
   fi
-  ./gradlew ":$build:runClient" --console=plain -Plucentclient.selfTest="$build" ${BENCHMARK:+-Plucentclient.benchmark=true} > "$log" 2>&1 &
+  ./gradlew ":$build:runClient" --console=plain -Plucentclient.selfTest="$build" ${BENCHMARK:+-Plucentclient.benchmark=$BENCHMARK} ${JFR:+-Plucentclient.jfr=$JFR} > "$log" 2>&1 &
   gradle=$!
   result="timeout"
-  for _ in $(seq 1 300); do
+  for _ in $(seq 1 ${TIMEOUT:-300}); do
     if grep -q "\[selftest\] finished" "$log"; then result="ok"; break; fi
     if grep -qE "Mixin apply for mod lucentclient failed|Crash report saved|Exception in thread \"Render thread\"" "$log"; then result="crashed"; break; fi
     if ! kill -0 $gradle 2>/dev/null; then result="exited"; break; fi

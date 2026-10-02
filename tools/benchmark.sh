@@ -40,4 +40,10 @@ PY
   done
   export EXTRA_MODS="$PWD/build/perf-mods/{build}"
 fi
-BENCHMARK=1 exec tools/self_test.sh "${builds[@]}"
+# WORST=1 runs the worst-case benchmark instead (see SelfTest.setUpWorstCase); WORST=bare runs it
+# with every Lucent module and cosmetic off.
+if [ -n "$WORST" ]; then
+  mode=worst; [ "$WORST" = bare ] && mode=worst-bare; [ "$WORST" = hud ] && mode=worst-hud
+  BENCHMARK=$mode TIMEOUT=420 exec tools/self_test.sh "${builds[@]}"
+fi
+BENCHMARK=true exec tools/self_test.sh "${builds[@]}"

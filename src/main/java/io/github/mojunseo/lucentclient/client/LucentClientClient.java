@@ -109,6 +109,7 @@ public class LucentClientClient implements ClientModInitializer {
 		//? if >=26.1 {
 		HudElementRegistry.addLast(LucentClient.id("hud"), (graphics, deltaTracker) -> {
 			Minecraft minecraft = Minecraft.getInstance();
+			if (SelfTest.enabled()) SelfTest.frame();
 			// The edit screen draws the HUD modules itself.
 			if (Mc.screen(minecraft) instanceof HudEditScreen) return;
 			for (Module module : ModuleManager.modules()) {

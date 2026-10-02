@@ -31,10 +31,10 @@ loom {
         }
         // tools/self_test.sh passes -Plucentclient.selfTest=<name> to run SelfTest.
         providers.gradleProperty("lucentclient.selfTest").orNull?.let { vmArg("-Dlucentclient.selfTest=$it") }
-        // tools/benchmark.sh adds -Plucentclient.benchmark=true to measure FPS instead.
-        if (providers.gradleProperty("lucentclient.benchmark").isPresent) {
-            vmArg("-Dlucentclient.benchmark=true")
-        }
+        // tools/benchmark.sh adds -Plucentclient.benchmark=true (or =worst) to measure FPS instead.
+        providers.gradleProperty("lucentclient.benchmark").orNull?.let { vmArg("-Dlucentclient.benchmark=$it") }
+        // -Plucentclient.jfr=<file> records a Java Flight Recorder profile of the run.
+        providers.gradleProperty("lucentclient.jfr").orNull?.let { vmArg("-XX:StartFlightRecording=filename=$it,settings=profile") }
     }
 }
 

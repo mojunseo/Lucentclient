@@ -19,8 +19,9 @@ import net.minecraft.util.Mth;
  * outer face at z = -1 and the inner face at z = 0. Texture layout is the vanilla 64x32 cape layout.
  */
 public final class ClothCapeRenderer {
-	private static final int COLUMNS = 20;
-	private static final int ROWS = 32;
+	/** One grid square per texture pixel: enough for the curve and ripples, and every vertex costs. */
+	private static final int COLUMNS = 10;
+	private static final int ROWS = 16;
 	private static final float WIDTH = 10.0F;
 	private static final float LENGTH = 16.0F;
 	private static final float THICKNESS = 1.0F;
@@ -70,60 +71,72 @@ public final class ClothCapeRenderer {
 			}
 		}
 
+		// Every grid point on both faces, computed once: the cloth's normal turns with the row's bend angle.
 		float half = THICKNESS / 2;
-		for (int row = 0; row < ROWS; row++) {
-			for (int column = 0; column < COLUMNS; column++) {
-				float x0 = column / (float) COLUMNS * WIDTH - WIDTH / 2;
-				float x1 = (column + 1) / (float) COLUMNS * WIDTH - WIDTH / 2;
-				// Outer face: normal points away from the body (towards -z in cape space).
-				quad(pose, buffer, params.light,
-						vertex(x0, row, column, lineY, lineZ, angle, offsetZ, -half),
-						vertex(x1, row, column + 1, lineY, lineZ, angle, offsetZ, -half),
-						vertex(x1, row + 1, column + 1, lineY, lineZ, angle, offsetZ, -half),
-						vertex(x0, row + 1, column, lineY, lineZ, angle, offsetZ, -half),
-						outerU(x0), outerU(x1), row, true, angle);
-				// Inner face, facing the body.
-				quad(pose, buffer, params.light,
-						vertex(x1, row, column + 1, lineY, lineZ, angle, offsetZ, half),
-						vertex(x0, row, column, lineY, lineZ, angle, offsetZ, half),
-						vertex(x0, row + 1, column, lineY, lineZ, angle, offsetZ, half),
-						vertex(x1, row + 1, column + 1, lineY, lineZ, angle, offsetZ, half),
-						innerU(x1), innerU(x0), row, false, angle);
+		float[] outer = new float[(ROWS + 1) * (COLUMNS + 1) * 3];
+		float[] inner = new float[(ROWS + 1) * (COLUMNS + 1) * 3];
+		for (int row = 0; row <= ROWS; row++) {
+			float ny = Mth.sin(angle[row]);
+			float nz = Mth.cos(angle[row]);
+			for (int column = 0; column <= COLUMNS; column++) {
+				int i = index(row, column);
+				float x = column / (float) COLUMNS * WIDTH - WIDTH / 2;
+				float flutter = offsetZ[row][column];
+				outer[i] = x;
+				outer[i + 1] = lineY[row] + ny * (-half - flutter);
+				outer[i + 2] = lineZ[row] + nz * (-half - flutter);
+				inner[i] = x;
+				inner[i + 1] = lineY[row] + ny * (half - flutter);
+				inner[i + 2] = lineZ[row] + nz * (half - flutter);
 			}
 		}
 
-		// Side and bottom edges, textured with the vanilla edge columns.
 		for (int row = 0; row < ROWS; row++) {
-			edge(pose, buffer, params.light, -WIDTH / 2, 0, row, lineY, lineZ, angle, offsetZ, 0.5F / 64.0F);
-			edge(pose, buffer, params.light, WIDTH / 2, COLUMNS, row, lineY, lineZ, angle, offsetZ, 11.5F / 64.0F);
+			float v0 = (1.0F + row * LENGTH / ROWS) / 32.0F;
+			float v1 = (1.0F + (row + 1) * LENGTH / ROWS) / 32.0F;
+			float mid = (angle[row] + angle[row + 1]) / 2;
+			float ny = Mth.sin(mid);
+			float nz = Mth.cos(mid);
+			for (int column = 0; column < COLUMNS; column++) {
+				float x0 = column / (float) COLUMNS * WIDTH - WIDTH / 2;
+				float x1 = (column + 1) / (float) COLUMNS * WIDTH - WIDTH / 2;
+				int a = index(row, column), b = index(row, column + 1), c = index(row + 1, column + 1), d = index(row + 1, column);
+				// Outer face: normal points away from the body (towards -z in cape space).
+				put(pose, buffer, outer, a, outerU(x0), v0, params.light, 0.0F, -ny, -nz);
+				put(pose, buffer, outer, b, outerU(x1), v0, params.light, 0.0F, -ny, -nz);
+				put(pose, buffer, outer, c, outerU(x1), v1, params.light, 0.0F, -ny, -nz);
+				put(pose, buffer, outer, d, outerU(x0), v1, params.light, 0.0F, -ny, -nz);
+				// Inner face, facing the body.
+				put(pose, buffer, inner, b, innerU(x1), v0, params.light, 0.0F, ny, nz);
+				put(pose, buffer, inner, a, innerU(x0), v0, params.light, 0.0F, ny, nz);
+				put(pose, buffer, inner, d, innerU(x0), v1, params.light, 0.0F, ny, nz);
+				put(pose, buffer, inner, c, innerU(x1), v1, params.light, 0.0F, ny, nz);
+			}
+			// Side edges, textured with the vanilla edge columns.
+			edge(pose, buffer, params.light, outer, inner, index(row, 0), index(row + 1, 0), -1.0F, v0, v1, 0.5F / 64.0F);
+			edge(pose, buffer, params.light, outer, inner, index(row, COLUMNS), index(row + 1, COLUMNS), 1.0F, v0, v1, 11.5F / 64.0F);
 		}
+
+		// Bottom edge.
+		float hemY = Mth.cos(angle[ROWS]);
+		float hemZ = -Mth.sin(angle[ROWS]);
+		float hemV = 0.5F / 32.0F;
 		for (int column = 0; column < COLUMNS; column++) {
 			float x0 = column / (float) COLUMNS * WIDTH - WIDTH / 2;
 			float x1 = (column + 1) / (float) COLUMNS * WIDTH - WIDTH / 2;
-			float[] a = vertex(x0, ROWS, column, lineY, lineZ, angle, offsetZ, -half);
-			float[] b = vertex(x1, ROWS, column + 1, lineY, lineZ, angle, offsetZ, -half);
-			float[] c = vertex(x1, ROWS, column + 1, lineY, lineZ, angle, offsetZ, half);
-			float[] d = vertex(x0, ROWS, column, lineY, lineZ, angle, offsetZ, half);
 			float u0 = (11.0F + (x0 + WIDTH / 2)) / 64.0F;
 			float u1 = (11.0F + (x1 + WIDTH / 2)) / 64.0F;
-			float v = 0.5F / 32.0F;
-			float ny = Mth.cos(angle[ROWS]);
-			float nz = -Mth.sin(angle[ROWS]);
-			put(pose, buffer, a, u0, v, params.light, 0.0F, ny, nz);
-			put(pose, buffer, b, u1, v, params.light, 0.0F, ny, nz);
-			put(pose, buffer, c, u1, v, params.light, 0.0F, ny, nz);
-			put(pose, buffer, d, u0, v, params.light, 0.0F, ny, nz);
+			int a = index(ROWS, column), b = index(ROWS, column + 1);
+			put(pose, buffer, outer, a, u0, hemV, params.light, 0.0F, hemY, hemZ);
+			put(pose, buffer, outer, b, u1, hemV, params.light, 0.0F, hemY, hemZ);
+			put(pose, buffer, inner, b, u1, hemV, params.light, 0.0F, hemY, hemZ);
+			put(pose, buffer, inner, a, u0, hemV, params.light, 0.0F, hemY, hemZ);
 		}
 	}
 
-	/** Position of a grid point, pushed along the cloth normal by {@code depth} pixels. */
-	private static float[] vertex(float x, int row, int column, float[] lineY, float[] lineZ, float[] angle, float[][] offsetZ, float depth) {
-		float a = angle[row];
-		// Normal of the center line, pointing to +z (towards the body) for depth > 0.
-		float ny = Mth.sin(a);
-		float nz = Mth.cos(a);
-		float flutter = offsetZ[row][column];
-		return new float[]{x, lineY[row] + ny * (depth - flutter), lineZ[row] + nz * (depth - flutter)};
+	/** Offset of a grid point in the outer and inner position arrays. */
+	private static int index(int row, int column) {
+		return (row * (COLUMNS + 1) + column) * 3;
 	}
 
 	private static float outerU(float x) {
@@ -136,38 +149,17 @@ public final class ClothCapeRenderer {
 		return (12.0F + (WIDTH / 2 - x)) / 64.0F;
 	}
 
-	private static void quad(PoseStack.Pose pose, VertexConsumer buffer, int light, float[] a, float[] b, float[] c, float[] d,
-			float uA, float uB, int row, boolean outer, float[] angle) {
-		float v0 = (1.0F + row * LENGTH / ROWS) / 32.0F;
-		float v1 = (1.0F + (row + 1) * LENGTH / ROWS) / 32.0F;
-		float mid = (angle[row] + angle[row + 1]) / 2;
-		float sign = outer ? -1.0F : 1.0F;
-		float ny = Mth.sin(mid) * sign;
-		float nz = Mth.cos(mid) * sign;
-		put(pose, buffer, a, uA, v0, light, 0.0F, ny, nz);
-		put(pose, buffer, b, uB, v0, light, 0.0F, ny, nz);
-		put(pose, buffer, c, uB, v1, light, 0.0F, ny, nz);
-		put(pose, buffer, d, uA, v1, light, 0.0F, ny, nz);
+	private static void edge(PoseStack.Pose pose, VertexConsumer buffer, int light, float[] outer, float[] inner,
+			int top, int bottom, float nx, float v0, float v1, float u) {
+		put(pose, buffer, outer, top, u, v0, light, nx, 0.0F, 0.0F);
+		put(pose, buffer, inner, top, u, v0, light, nx, 0.0F, 0.0F);
+		put(pose, buffer, inner, bottom, u, v1, light, nx, 0.0F, 0.0F);
+		put(pose, buffer, outer, bottom, u, v1, light, nx, 0.0F, 0.0F);
 	}
 
-	private static void edge(PoseStack.Pose pose, VertexConsumer buffer, int light, float x, int column, int row,
-			float[] lineY, float[] lineZ, float[] angle, float[][] offsetZ, float u) {
-		float half = THICKNESS / 2;
-		float[] a = vertex(x, row, column, lineY, lineZ, angle, offsetZ, -half);
-		float[] b = vertex(x, row, column, lineY, lineZ, angle, offsetZ, half);
-		float[] c = vertex(x, row + 1, column, lineY, lineZ, angle, offsetZ, half);
-		float[] d = vertex(x, row + 1, column, lineY, lineZ, angle, offsetZ, -half);
-		float v0 = (1.0F + row * LENGTH / ROWS) / 32.0F;
-		float v1 = (1.0F + (row + 1) * LENGTH / ROWS) / 32.0F;
-		float nx = Math.signum(x);
-		put(pose, buffer, a, u, v0, light, nx, 0.0F, 0.0F);
-		put(pose, buffer, b, u, v0, light, nx, 0.0F, 0.0F);
-		put(pose, buffer, c, u, v1, light, nx, 0.0F, 0.0F);
-		put(pose, buffer, d, u, v1, light, nx, 0.0F, 0.0F);
-	}
-
-	private static void put(PoseStack.Pose pose, VertexConsumer buffer, float[] p, float u, float v, int light, float nx, float ny, float nz) {
-		buffer.addVertex(pose, p[0] * PIXEL, p[1] * PIXEL, p[2] * PIXEL)
+	private static void put(PoseStack.Pose pose, VertexConsumer buffer, float[] points, int i, float u, float v, int light,
+			float nx, float ny, float nz) {
+		buffer.addVertex(pose, points[i] * PIXEL, points[i + 1] * PIXEL, points[i + 2] * PIXEL)
 				.setColor(-1)
 				.setUv(u, v)
 				.setOverlay(OverlayTexture.NO_OVERLAY)
