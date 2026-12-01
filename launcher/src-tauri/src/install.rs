@@ -170,19 +170,21 @@ struct LoaderVersion {
     stable: bool,
 }
 
-/// The Fabric Loader to use: the one the mod was built with on versions it supports, otherwise the
-/// newest stable loader for that Minecraft version.
+/// The Fabric Loader to use: always the newest stable one for that Minecraft version, so mods that
+/// ask for a newer loader than Lucent Client was built with don't fail Fabric's startup check. When
+/// Fabric's meta server can't be reached, versions Lucent Client supports fall back to the loader
+/// it was built with.
 async fn fabric_loader(client: &reqwest::Client, minecraft: &str) -> Result<String> {
-    if versions::build_for(minecraft).is_some() {
-        return Ok(versions::fabric_loader().to_string());
+    let latest = download::get_json::<Vec<LoaderEntry>>(client, &format!("https://meta.fabricmc.net/v2/versions/loader/{minecraft}")).await;
+    match latest {
+        Ok(loaders) => loaders
+            .into_iter()
+            .find(|l| l.loader.stable)
+            .map(|l| l.loader.version)
+            .ok_or_else(|| anyhow!("Fabric doesn't support Minecraft {minecraft}")),
+        Err(_) if versions::build_for(minecraft).is_some() => Ok(versions::fabric_loader().to_string()),
+        Err(error) => Err(error),
     }
-    let loaders: Vec<LoaderEntry> =
-        download::get_json(client, &format!("https://meta.fabricmc.net/v2/versions/loader/{minecraft}")).await?;
-    loaders
-        .into_iter()
-        .find(|l| l.loader.stable)
-        .map(|l| l.loader.version)
-        .ok_or_else(|| anyhow!("Fabric doesn't support Minecraft {minecraft}"))
 }
 
 async fn resolve_version(client: &reqwest::Client, layout: &Layout, minecraft: &str) -> Result<Version> {
