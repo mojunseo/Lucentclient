@@ -258,8 +258,12 @@ final class SelfTest {
 				.with(CosmeticType.HAT, "crown").with(CosmeticType.HALO, "gold"));
 		// Fullscreen: a tiling window manager would otherwise pick the window size.
 		minecraft.options.fullscreen().set(true);
+		//? if >=26.1 {
 		net.minecraft.client.GraphicsPreset.FABULOUS.apply(minecraft);
 		minecraft.options.graphicsPreset().set(net.minecraft.client.GraphicsPreset.FABULOUS);
+		//?} else {
+		/*minecraft.options.graphicsMode().set(net.minecraft.client.GraphicsStatus.FABULOUS);
+		*///?}
 		minecraft.options.renderDistance().set(32);
 		minecraft.options.simulationDistance().set(32);
 		minecraft.options.framerateLimit().set(net.minecraft.client.Options.UNLIMITED_FRAMERATE_CUTOFF);
