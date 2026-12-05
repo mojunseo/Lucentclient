@@ -2,6 +2,7 @@
 	"key.category.lucentclient.main": "Lucent Client",
 	"key.lucentclient.menu": "모듈 메뉴 열기",
 	"key.lucentclient.zoom": "줌",
+	"key.lucentclient.waypoints": "웨이포인트 관리",
 	"module.lucentclient.fps": "FPS",
 	"module.lucentclient.keystrokes": "키 입력 표시",
 	"module.lucentclient.zoom": "줌",
@@ -160,6 +161,7 @@
 	"module.lucentclient.waypoints.desc": "위치를 빛줄기로 표시하고 근처에서 확인",
 	"setting.lucentclient.waypoint_show_beam": "빛줄기 표시",
 	"setting.lucentclient.waypoint_render_distance": "표시 거리",
+	"screen.lucentclient.waypoints": "웨이포인트",
 	"screen.lucentclient.waypoints.add": "+ 여기에 웨이포인트 추가",
 	"message.lucentclient.unbound_key_event": "[Lucent Client] 키 입력이 인식되지 않았어요. 설정에서 다른 키로 바꿔서 써주세요."
 }

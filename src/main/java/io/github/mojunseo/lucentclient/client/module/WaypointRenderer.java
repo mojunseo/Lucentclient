@@ -45,6 +45,7 @@ public final class WaypointRenderer {
 			double maxDistance = ModuleManager.WAYPOINTS.renderDistance();
 			Vec3 cameraPos = context.levelState().cameraRenderState.pos;
 			for (Waypoint waypoint : ModuleManager.WAYPOINTS.waypoints()) {
+				if (!waypoint.visible()) continue;
 				if (!waypoint.dimension().equals(dimension)) continue;
 				double dx = waypoint.x() - cameraPos.x;
 				double dy = waypoint.y() - cameraPos.y;
@@ -83,6 +84,7 @@ public final class WaypointRenderer {
 			VertexConsumer lineBuffer = consumers.getBuffer(Mc.linesRenderType());
 			boolean drewAny = false;
 			for (Waypoint waypoint : ModuleManager.WAYPOINTS.waypoints()) {
+				if (!waypoint.visible()) continue;
 				if (!waypoint.dimension().equals(dimension)) continue;
 				double dx = waypoint.x() - cameraPos.x;
 				double dy = waypoint.y() - cameraPos.y;

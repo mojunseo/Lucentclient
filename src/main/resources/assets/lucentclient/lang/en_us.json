@@ -2,6 +2,7 @@
 	"key.category.lucentclient.main": "Lucent Client",
 	"key.lucentclient.menu": "Open Module Menu",
 	"key.lucentclient.zoom": "Zoom",
+	"key.lucentclient.waypoints": "Manage Waypoints",
 	"module.lucentclient.fps": "FPS",
 	"module.lucentclient.keystrokes": "Keystrokes",
 	"module.lucentclient.zoom": "Zoom",
@@ -160,6 +161,7 @@
 	"module.lucentclient.waypoints.desc": "Mark locations with a beam and see them nearby",
 	"setting.lucentclient.waypoint_show_beam": "Show beam",
 	"setting.lucentclient.waypoint_render_distance": "Render distance",
+	"screen.lucentclient.waypoints": "Waypoints",
 	"screen.lucentclient.waypoints.add": "+ Add waypoint here",
 	"message.lucentclient.unbound_key_event": "[Lucent Client] A key press wasn't recognized. Try binding it to a different key in Options."
 }
