@@ -57,7 +57,7 @@ public class WaypointModule extends HudModule {
 		if (player == null || minecraft.level == null) return;
 		int color = ColorPalette.next(waypoints.size());
 		waypoints.add(new Waypoint("Waypoint " + (waypoints.size() + 1), player.getX(), player.getY(), player.getZ(),
-				Mc.dimensionId(minecraft.level), color));
+				Mc.dimensionId(minecraft.level), color, true));
 	}
 
 	public void remove(int index) {
@@ -67,7 +67,14 @@ public class WaypointModule extends HudModule {
 	public void cycleColor(int index) {
 		if (index < 0 || index >= waypoints.size()) return;
 		Waypoint w = waypoints.get(index);
-		waypoints.set(index, new Waypoint(w.name(), w.x(), w.y(), w.z(), w.dimension(), ColorPalette.next(ColorPalette.indexOf(w.color()) + 1)));
+		waypoints.set(index, new Waypoint(w.name(), w.x(), w.y(), w.z(), w.dimension(),
+				ColorPalette.next(ColorPalette.indexOf(w.color()) + 1), w.visible()));
+	}
+
+	public void toggleVisible(int index) {
+		if (index < 0 || index >= waypoints.size()) return;
+		Waypoint w = waypoints.get(index);
+		waypoints.set(index, new Waypoint(w.name(), w.x(), w.y(), w.z(), w.dimension(), w.color(), !w.visible()));
 	}
 
 	/** Waypoints in the player's current dimension, nearest first. */
@@ -78,6 +85,7 @@ public class WaypointModule extends HudModule {
 		double max = renderDistance.get();
 		List<Waypoint> list = new ArrayList<>();
 		for (Waypoint w : waypoints) {
+			if (!w.visible()) continue;
 			if (!w.dimension().equals(dimension)) continue;
 			if (w.distanceTo(player.getX(), player.getY(), player.getZ()) > max) continue;
 			list.add(w);
@@ -140,7 +148,8 @@ public class WaypointModule extends HudModule {
 				try {
 					waypoints.add(new Waypoint(entry.get("name").getAsString(), entry.get("x").getAsDouble(),
 							entry.get("y").getAsDouble(), entry.get("z").getAsDouble(), entry.get("dimension").getAsString(),
-							0xFF000000 | entry.get("color").getAsInt()));
+							0xFF000000 | entry.get("color").getAsInt(),
+							!entry.has("visible") || entry.get("visible").getAsBoolean()));
 				} catch (RuntimeException ignored) {
 					// Malformed entry: skip it rather than fail loading the whole config.
 				}
@@ -160,6 +169,7 @@ public class WaypointModule extends HudModule {
 			entry.addProperty("z", w.z());
 			entry.addProperty("dimension", w.dimension());
 			entry.addProperty("color", w.color() & 0xFFFFFF);
+			entry.addProperty("visible", w.visible());
 			saved.add(entry);
 		}
 		json.add("waypoints", saved);

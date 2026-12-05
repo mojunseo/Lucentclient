@@ -3,6 +3,11 @@
 Lucent Client는 Minecraft: Java Edition용 Fabric 클라이언트 모드와 데스크톱 런처입니다. 기능은 [README](https://github.com/mojunseo/Lucentclient#readme)를 참고하세요.
 
 ### 이번 버전에서 바뀐 것
+- **웨이포인트 전용 관리 화면 추가**: 모듈 메뉴 안에 들어가지 않아도, 단축키(기본 B) 한 번으로 웨이포인트를 만들고, 보이기/숨기기를 켜고 끄고, 지울 수 있는 화면이 바로 열립니다.
+- **망토 3종 추가**: 크리스탈, 오로라, 폭풍 망토가 새로 생겼습니다.
+- **커스텀 망토 추가**: 치장품 화면에서 색을 칠해 나만의 망토를 만들 수 있습니다. 16가지 염료 색으로 앞면과 뒷면을 칠하면 바로 반영되고, 다음 접속에도 그대로 남아있습니다.
+
+v0.1.8에서 바뀐 것:
 - **Fabric Loader를 항상 최신으로 설치**: 다른 모드(Fabric API 등)가 더 새로운 Fabric Loader를 요구하면 게임이 켜질 때 버전 검사에서 실패하던 문제를 고쳤습니다. 이제 런처가 항상 최신 안정 버전을 설치합니다.
 - **천 망토와 시계 HUD 경량화**: 천 망토 계산량을 크게 줄이고, 시계 HUD는 1초에 한 번만 갱신해서 프레임 부담을 낮췄습니다.
 
@@ -57,7 +62,9 @@ Windows: `*_x64-setup.exe` 또는 `.msi` · macOS(Apple Silicon과 Intel): `*_un
 
 Lucent Client is a Fabric client mod for Minecraft: Java Edition, with a desktop launcher. See the [README](https://github.com/mojunseo/Lucentclient/blob/main/README.en.md) for features.
 
-**What's new**: the launcher now always installs the newest stable Fabric Loader, fixing a startup version-check failure when another mod (such as Fabric API) required a newer loader; the cloth cape and clock HUD are also lighter on frame time.
+**What's new**: a dedicated waypoints screen — press a key (B by default) to open it directly, without going through the module menu, and create, show/hide, or delete waypoints right there; three new capes — Crystal, Aurora and Storm; and a paintable custom cape — pick from sixteen dye colors and paint your own front and back in the Cosmetics screen, which shows up immediately and is saved between sessions.
+
+**From v0.1.8**: the launcher now always installs the newest stable Fabric Loader, fixing a startup version-check failure when another mod (such as Fabric API) required a newer loader; the cloth cape and clock HUD are also lighter on frame time.
 
 **From v0.1.7**: the launcher has a new look — the glassmorphic panels and drifting aurora background are gone, replaced with a calmer, flatter, more restrained tone; fixed a Windows IME bug where, with Korean/Japanese input active, pressing Right Shift (or other keys) could also trigger other keybinds you never set — if it still happens, the launcher now suggests rebinding to a different key.
 
@@ -85,7 +92,9 @@ The launcher signs in with your Microsoft account and starts the game. It isn't 
 
 Lucent Client は Minecraft: Java Edition 向けの Fabric クライアント MOD とデスクトップランチャーです。機能は [README](https://github.com/mojunseo/Lucentclient/blob/main/README.ja.md) をご覧ください。
 
-**今回の変更**: ランチャーが常に最新の安定版 Fabric Loader をインストールするようになりました。Fabric API など他の MOD がより新しい Loader を要求すると、起動時のバージョンチェックで失敗する問題を修正しています。また、布マントと時計 HUD を軽量化し、フレームへの負荷を減らしました。
+**今回の変更**: ウェイポイント専用の管理画面を追加しました。キー(初期設定は B)を押すだけで、モジュールメニューを開かずに直接呼び出せ、その場でウェイポイントの作成・表示/非表示の切り替え・削除ができます。また、クリスタル・オーロラ・ストームの新しいマント3種を追加し、コスメティック画面で16色の染料から選んで前面と背面を塗れるカスタムマントも追加しました。塗った内容はすぐに反映され、次回ログイン後も保持されます。
+
+**v0.1.8 の変更**: ランチャーが常に最新の安定版 Fabric Loader をインストールするようになりました。Fabric API など他の MOD がより新しい Loader を要求すると、起動時のバージョンチェックで失敗する問題を修正しています。また、布マントと時計 HUD を軽量化し、フレームへの負荷を減らしました。
 
 **v0.1.7 の変更**: ランチャーのデザインを一新しました。ガラス風(グラスモーフィズム)のパネルと漂うオーロラの背景をやめて、より落ち着いたフラットなトーンにしました。また、韓国語・日本語入力(IME)を使っている状態で右 Shift などを押すと、設定していない別のキーも一緒に反応してしまう Windows の不具合を修正しました。症状が残る場合は、設定で別のキーに変更するよう案内が表示されます。
 

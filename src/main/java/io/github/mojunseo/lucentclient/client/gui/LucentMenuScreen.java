@@ -514,11 +514,20 @@ public class LucentMenuScreen extends Screen implements HudPreviewScreen {
 			if (hovered(mouseX, mouseY, cx - 6, y, listW + 6, ROW_HEIGHT)) {
 				graphics.fill(cx - 6, y, cx + listW, y + ROW_HEIGHT, color(Theme.SEAM));
 			}
+			boolean editable = cosmeticType == CosmeticType.CAPE && "custom".equals(id);
+			int lampX = cx + listW - Ui.LAMP_SIZE - 4;
+			int editX = editable ? lampX - 14 : lampX;
 			Component name = cosmetic == null ? Component.translatable("cosmetic.lucentclient.none") : cosmetic.displayName();
-			graphics.text(font, Ui.ellipsize(font, name.getString(), listW - Ui.LAMP_SIZE - 8), cx, y + (ROW_HEIGHT - 8) / 2,
+			graphics.text(font, Ui.ellipsize(font, name.getString(), editX - cx - 4), cx, y + (ROW_HEIGHT - 8) / 2,
 					color(Theme.CALCITE), false);
+			if (editable) {
+				boolean editHovered = hovered(mouseX, mouseY, editX - 2, y, 14, ROW_HEIGHT);
+				graphics.text(font, "✎", editX, y + (ROW_HEIGHT - 8) / 2,
+						color(editHovered ? Theme.CALCITE : Theme.TUFF), false);
+				scrolledHit(editX - 2, y, 14, ROW_HEIGHT, () -> Mc.setScreen(minecraft, new CapeEditorScreen(this)));
+			}
 			float lit = lamp(cosmeticType.id() + "_" + id, Objects.equals(equipped, id), i);
-			Ui.lamp(graphics, cx + listW - Ui.LAMP_SIZE - 4, y + (ROW_HEIGHT - Ui.LAMP_SIZE) / 2, lit, alpha);
+			Ui.lamp(graphics, lampX, y + (ROW_HEIGHT - Ui.LAMP_SIZE) / 2, lit, alpha);
 			scrolledHit(cx - 6, y, listW + 6, ROW_HEIGHT,
 					() -> CosmeticsManager.setLocal(CosmeticsManager.local().with(cosmeticType, id)));
 		}
