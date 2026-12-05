@@ -134,21 +134,32 @@ def cape_galaxy():
 
 
 def cape_crystal():
-    """Brand-linked: Lucent's cyan/violet plus a gold glint, cut into angular crystal facets."""
-    stars = star_field(11, 20)
+    """Brand-linked: Lucent's cyan/violet/gold, cut into angular Voronoi crystal facets.
+
+    A sine-interference version of this read as soft round blobs instead of facets (two
+    overlapping waves naturally form blobs, not edges), so this uses a proper Voronoi diagram
+    instead: each pixel takes the color of its nearest of a few scattered seed points, which
+    gives genuinely flat-sided cells, and the seam between two cells (where the nearest and
+    second-nearest seeds are almost equidistant) is drawn as a bright facet edge.
+    """
+    rng = random.Random(23)
+    points = [(rng.random(), rng.random()) for _ in range(16)]
 
     def shader(fx, fy):
-        base = mix(rgb(0x1E0A3C), rgb(0x461873), (fx + fy) * 0.5)
-        vein = abs(math.sin(fx * 11 + fy * 7) + math.cos(fx * 8 - fy * 13)) * 0.5
-        hue = 0.5 + 0.5 * math.sin(fx * 5 - fy * 6)
+        dists = [math.hypot(fx - px, fy - py) for px, py in points]
+        order = sorted(range(len(points)), key=lambda i: dists[i])
+        idx, nearest, second = order[0], dists[order[0]], dists[order[1]]
+        # Golden-ratio spacing spreads cell hues apart even though idx is just 0..15.
+        hue = (idx * 0.618034) % 1.0
+        base = mix(rgb(0x1E0A3C), rgb(0x461873), hue)
         facet = mix(rgb(0x5EC8F2), rgb(0xF45B9A), hue)
-        color = base
-        if vein > 0.72:
-            color = mix(base, facet, (vein - 0.72) / 0.28)
-        if vein > 0.90:
-            color = mix(color, rgb(0xFFE38A), 0.5)
-        if near_star(stars, fx, fy, 1.6):
+        shade = max(0.0, 1.0 - nearest * 2.0)
+        color = mix(base, facet, 0.3 + 0.5 * shade)
+        edge = second - nearest
+        if edge < 0.01:
             return rgb(0xFFE38A)
+        if edge < 0.028:
+            return mix(color, rgb(0xFFE38A), (0.028 - edge) / 0.018)
         return color
     return shader
 
