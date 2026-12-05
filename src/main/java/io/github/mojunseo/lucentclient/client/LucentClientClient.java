@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.mojunseo.lucentclient.LucentClient;
 import io.github.mojunseo.lucentclient.client.cosmetic.CosmeticType;
 import io.github.mojunseo.lucentclient.client.cosmetic.CosmeticsManager;
+import io.github.mojunseo.lucentclient.client.cosmetic.CustomCape;
 import io.github.mojunseo.lucentclient.client.cosmetic.PlayerCosmetics;
 import io.github.mojunseo.lucentclient.client.cosmetic.render.CosmeticRenderState;
 import io.github.mojunseo.lucentclient.client.cosmetic.render.CosmeticLayer;
@@ -113,6 +114,8 @@ public class LucentClientClient implements ClientModInitializer {
 			return InteractionResult.PASS;
 		});
 		ClientLifecycleEvents.CLIENT_STOPPING.register(minecraft -> ModuleManager.DISCORD.shutdown());
+		// Needs the texture manager up, which isn't guaranteed yet during onInitializeClient.
+		ClientLifecycleEvents.CLIENT_STARTED.register(minecraft -> CustomCape.register());
 
 		//? if >=26.1 {
 		HudElementRegistry.addLast(LucentClient.id("hud"), (graphics, deltaTracker) -> {
