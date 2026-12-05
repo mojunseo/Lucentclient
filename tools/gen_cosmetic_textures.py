@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the cosmetic textures under src/client/resources/assets/lucentclient/textures/cosmetic.
+"""Generates the cosmetic textures under src/main/resources/assets/lucentclient/textures/cosmetic.
 
 Uses only the standard library. Every texture is drawn at SCALE times the model's texture size;
 Minecraft normalizes UVs, so the extra resolution just adds detail.
@@ -12,7 +12,7 @@ import random
 import struct
 import zlib
 
-OUT = "src/client/resources/assets/lucentclient/textures/cosmetic"
+OUT = "src/main/resources/assets/lucentclient/textures/cosmetic"
 SCALE = 8
 
 
@@ -130,6 +130,59 @@ def cape_galaxy():
         if near_star(stars, fx, fy, 1.6):
             return rgb(0xFFF6D5)
         return color
+    return shader
+
+
+def cape_crystal():
+    """Brand-linked: Lucent's cyan/violet plus a gold glint, cut into angular crystal facets."""
+    stars = star_field(11, 20)
+
+    def shader(fx, fy):
+        base = mix(rgb(0x1E0A3C), rgb(0x461873), (fx + fy) * 0.5)
+        vein = abs(math.sin(fx * 11 + fy * 7) + math.cos(fx * 8 - fy * 13)) * 0.5
+        hue = 0.5 + 0.5 * math.sin(fx * 5 - fy * 6)
+        facet = mix(rgb(0x5EC8F2), rgb(0xF45B9A), hue)
+        color = base
+        if vein > 0.72:
+            color = mix(base, facet, (vein - 0.72) / 0.28)
+        if vein > 0.90:
+            color = mix(color, rgb(0xFFE38A), 0.5)
+        if near_star(stars, fx, fy, 1.6):
+            return rgb(0xFFE38A)
+        return color
+    return shader
+
+
+def cape_aurora():
+    stars = star_field(19, 18)
+
+    def shader(fx, fy):
+        base = mix(rgb(0x061322), rgb(0x0B2638), fy)
+        band = 0.48 + 0.14 * math.sin(fx * 7.5 + 0.5) + 0.06 * math.cos(fx * 17)
+        curtain = 0.5 + 0.5 * math.sin(fx * 32 + math.cos(fy * 5) * 1.4)
+        falloff = max(0.0, 1.0 - abs(fy - band) / 0.28)
+        glow = falloff * (0.45 + 0.55 * curtain)
+        color = mix(base, rgb(0x22E59B), glow)
+        if glow > 0.75:
+            color = mix(color, rgb(0x9DFEFF), (glow - 0.75) * 3.0)
+        if fy < band - 0.10 and near_star(stars, fx, fy, 1.6):
+            return rgb(0xE8FAFF)
+        return color
+    return shader
+
+
+def cape_storm():
+    def shader(fx, fy):
+        base = mix(rgb(0x11151E), rgb(0x2D3B52), fy)
+        cloud = 0.5 + 0.5 * math.sin(fx * 6 + fy * 3) * math.cos(fx * 4 - fy * 8)
+        base = mix(base, rgb(0x2D3B52), cloud * 0.35)
+        bolt_x = 0.52 + 0.16 * math.sin(fy * 11 + 0.4) + 0.07 * math.sin(fy * 29) + 0.03 * math.cos(fy * 53)
+        dist = abs(fx - bolt_x)
+        if dist < 0.022:
+            return mix(rgb(0xFFFFFF), rgb(0xBCEEFF), dist / 0.022)
+        if dist < 0.12:
+            return mix(base, rgb(0xBCEEFF), ((1.0 - dist / 0.12) ** 2) * 0.75)
+        return base
     return shader
 
 
@@ -367,6 +420,9 @@ if __name__ == "__main__":
     make_cape("flame", cape_flame())
     make_cape("ocean", cape_ocean())
     make_cape("galaxy", cape_galaxy())
+    make_cape("crystal", cape_crystal())
+    make_cape("aurora", cape_aurora())
+    make_cape("storm", cape_storm())
     make_feathered_wings("angel", {"root": rgb(0xFFFFFF), "tip": rgb(0xD5DFEF), "shaft": rgb(0xF2F4FA), "bone": rgb(0xF4F6FB)})
     make_feathered_wings("phoenix", {"root": rgb(0xFFE066), "mid": rgb(0xFF8A00), "tip": rgb(0xC81E14), "shaft": rgb(0xFFF1B8), "bone": rgb(0xFFB02E)})
     make_feathered_wings("raven", {"root": rgb(0x2A2A33), "tip": rgb(0x0C0C12), "shaft": rgb(0x5A5A6E), "bone": rgb(0x1E1E24), "sheen": rgb(0x4B3C8C)})
