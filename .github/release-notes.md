@@ -3,6 +3,9 @@
 Lucent Client는 Minecraft: Java Edition용 Fabric 클라이언트 모드와 데스크톱 런처입니다. 기능은 [README](https://github.com/mojunseo/Lucentclient#readme)를 참고하세요.
 
 ### 이번 버전에서 바뀐 것
+- **런처 디자인을 밤빛 도시 테마로 복귀**: v0.1.7에서 바꿨던 미니멀·플랫 톤을 걷어내고, 글래스모피즘 패널에 보라·시안·핑크 오로라가 떠다니는 밤하늘 배경(별, 떠있는 블록, 블록 스카이라인)으로 되돌렸습니다.
+
+v0.1.9에서 바뀐 것:
 - **웨이포인트 전용 관리 화면 추가**: 모듈 메뉴 안에 들어가지 않아도, 단축키(기본 B) 한 번으로 웨이포인트를 만들고, 보이기/숨기기를 켜고 끄고, 지울 수 있는 화면이 바로 열립니다.
 - **망토 3종 추가**: 크리스탈, 오로라, 폭풍 망토가 새로 생겼습니다.
 - **커스텀 망토 추가**: 치장품 화면에서 색을 칠해 나만의 망토를 만들 수 있습니다. 16가지 염료 색으로 앞면과 뒷면을 칠하면 바로 반영되고, 다음 접속에도 그대로 남아있습니다.
@@ -62,7 +65,9 @@ Windows: `*_x64-setup.exe` 또는 `.msi` · macOS(Apple Silicon과 Intel): `*_un
 
 Lucent Client is a Fabric client mod for Minecraft: Java Edition, with a desktop launcher. See the [README](https://github.com/mojunseo/Lucentclient/blob/main/README.en.md) for features.
 
-**What's new**: a dedicated waypoints screen — press a key (B by default) to open it directly, without going through the module menu, and create, show/hide, or delete waypoints right there; three new capes — Crystal, Aurora and Storm; and a paintable custom cape — pick from sixteen dye colors and paint your own front and back in the Cosmetics screen, which shows up immediately and is saved between sessions.
+**What's new**: the launcher's look is back to the night-city theme — glassmorphic panels over a drifting violet/cyan/pink aurora night sky with stars, floating blocks and a block skyline, replacing the flatter, more minimal tone from v0.1.7.
+
+**From v0.1.9**: a dedicated waypoints screen — press a key (B by default) to open it directly, without going through the module menu, and create, show/hide, or delete waypoints right there; three new capes — Crystal, Aurora and Storm; and a paintable custom cape — pick from sixteen dye colors and paint your own front and back in the Cosmetics screen, which shows up immediately and is saved between sessions.
 
 **From v0.1.8**: the launcher now always installs the newest stable Fabric Loader, fixing a startup version-check failure when another mod (such as Fabric API) required a newer loader; the cloth cape and clock HUD are also lighter on frame time.
 
@@ -92,7 +97,9 @@ The launcher signs in with your Microsoft account and starts the game. It isn't 
 
 Lucent Client は Minecraft: Java Edition 向けの Fabric クライアント MOD とデスクトップランチャーです。機能は [README](https://github.com/mojunseo/Lucentclient/blob/main/README.ja.md) をご覧ください。
 
-**今回の変更**: ウェイポイント専用の管理画面を追加しました。キー(初期設定は B)を押すだけで、モジュールメニューを開かずに直接呼び出せ、その場でウェイポイントの作成・表示/非表示の切り替え・削除ができます。また、クリスタル・オーロラ・ストームの新しいマント3種を追加し、コスメティック画面で16色の染料から選んで前面と背面を塗れるカスタムマントも追加しました。塗った内容はすぐに反映され、次回ログイン後も保持されます。
+**今回の変更**: ランチャーの外観を「夜の街明かり」テーマに戻しました。v0.1.7で変更したフラットでミニマルなトーンをやめ、紫・シアン・ピンクのオーロラが漂う夜空(星、浮かぶブロック、ブロックのスカイライン)を背景にしたガラス風(グラスモーフィズム)パネルに戻しています。
+
+**v0.1.9 の変更**: ウェイポイント専用の管理画面を追加しました。キー(初期設定は B)を押すだけで、モジュールメニューを開かずに直接呼び出せ、その場でウェイポイントの作成・表示/非表示の切り替え・削除ができます。また、クリスタル・オーロラ・ストームの新しいマント3種を追加し、コスメティック画面で16色の染料から選んで前面と背面を塗れるカスタムマントも追加しました。塗った内容はすぐに反映され、次回ログイン後も保持されます。
 
 **v0.1.8 の変更**: ランチャーが常に最新の安定版 Fabric Loader をインストールするようになりました。Fabric API など他の MOD がより新しい Loader を要求すると、起動時のバージョンチェックで失敗する問題を修正しています。また、布マントと時計 HUD を軽量化し、フレームへの負荷を減らしました。
 
