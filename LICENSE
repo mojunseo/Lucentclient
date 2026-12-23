@@ -1,0 +1,32 @@
+Lucent Client - All Rights Reserved
+Copyright (c) 2026 mojunseo
+
+This covers the Lucent Client mod, Lucent Launcher, and everything else in this repository and its
+releases unless it is listed under "Work of others" below.
+
+You may:
+- download, install and use the official releases, unmodified, free of charge
+- share links to this repository and its releases
+
+Without written permission from the copyright holder, you may not:
+- modify the software or its source code, or make works based on them
+- copy, re-upload, redistribute, sublicense or sell the software or its source code, whole or in part,
+  modified or not
+- use the Lucent name or logo for other software
+
+These terms do not limit rights that the law, or the terms of the service hosting this repository, give
+you and that cannot be excluded.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE EXTENT THE LAW
+ALLOWS, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+SOFTWARE OR ITS USE.
+
+Earlier versions
+----------------
+Lucent Client v0.1.10 and older were released under the Apache License 2.0 and stay under it.
+
+Work of others
+--------------
+These keep their own licenses:
+- Wanted Sans, the typeface: SIL Open Font License 1.1
+- Libraries included in the releases: their own licenses
