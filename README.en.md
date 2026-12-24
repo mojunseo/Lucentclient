@@ -38,13 +38,13 @@ Supports Minecraft **1.21.4 and 26.1 to 26.3**.
 
 ### Launcher
 
-Download it from [Releases](https://github.com/mojunseo/Lucentclient/releases): the `.exe` or `.msi` for Windows, the `.dmg` for macOS, or the `.AppImage`, `.deb` or `.rpm` for Linux.
+Download it from [Releases](https://github.com/mojunseo/Lucentclient/releases): the `.exe` or `.msi` for Windows, or the `.AppImage`, `.deb` or `.rpm` for Linux.
 
-The launcher signs in with your Microsoft account, then installs the game, Fabric, Java and Lucent Client on its own. Pick any Minecraft version from 1.19 on, and add mods from Modrinth: your mod list is shared by every version, and the right file for each version is downloaded when you play.
+The launcher signs in with your Microsoft account, then installs the game, Fabric, Java and Lucent Client on its own. Pick any Minecraft version from 1.19 on, and add mods from Modrinth: your mod list is shared by every version, and the right file for each version is downloaded when you play. Servers added to the game's multiplayer screen get a button above Play that goes straight into them.
 
-On the Servers screen you can host a Minecraft server (vanilla or Fabric) on your own computer. Before it is opened to friends, the launcher checks your network and tells you whether they can get in from outside, or what is in the way and how to fix it. If the check passes, the launcher also opens and closes the port on your router. Friends connect straight to your internet address (IP), so give it only to people you know. The server is up while the launcher is open.
+On the Servers screen you can host a Minecraft server (vanilla or Fabric) on your own computer, without forwarding any ports. When you open it to friends, the launcher checks your network. If they can get in directly, it opens and closes the port on your router by itself; friends then connect to your internet address (IP), so give it only to people you know. If they can't, the server opens through a relay instead, under an address like `name.puritymc.kr`. The server is open while the launcher is running.
 
-> The launcher isn't code-signed yet: on Windows choose "More info, Run anyway"; on macOS right-click the app and choose Open.
+> The launcher isn't code-signed yet: on Windows choose "More info, Run anyway".
 
 ## License
 
