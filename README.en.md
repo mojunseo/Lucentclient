@@ -18,7 +18,7 @@ Press **Right Shift** in game to open the menu. Click a module's switch to turn 
 - **Waypoints** (**B**): save places, and the spot where you died, and see them in the world.
 - **Performance**: entity and block entity culling by distance, fewer particles, hide rain and snow, hide decorations such as armor stands.
 - **Other**: chat (timestamps, repeated messages in one line, longer history), scoreboard, ping in the tab list, boss bar, Discord Rich Presence.
-- **Cosmetics**: capes drawn as moving cloth, feathered, dragon and butterfly wings, hats and halos. For now only you can see yours.
+- **Cosmetics**: cloth capes with moving pictures, wings from feathers and dragon skin to ice and clockwork, hats and halos. Flames, auroras and halos glow in the dark. For now only you can see yours.
 
 ## Install
 
@@ -42,7 +42,7 @@ Download it from [Releases](https://github.com/mojunseo/Lucentclient/releases): 
 
 The launcher signs in with your Microsoft account, then installs the game, Fabric, Java and Lucent Client on its own. Pick any Minecraft version from 1.19 on, and add mods from Modrinth: your mod list is shared by every version, and the right file for each version is downloaded when you play.
 
-On the Servers screen you can host a Minecraft server (vanilla or Fabric) on your own computer. Invite friends and give them its `name.puritymc.kr` address; nobody has to open a port on a router. The server is up while the launcher is open. Addresses aren't switched on yet, so for now a server can only be joined from the computer it runs on.
+On the Servers screen you can host a Minecraft server (vanilla or Fabric) on your own computer. Before it is opened to friends, the launcher checks your network and tells you whether they can get in from outside, or what is in the way and how to fix it. If the check passes, the launcher also opens and closes the port on your router. Friends connect straight to your internet address (IP), so give it only to people you know. The server is up while the launcher is open.
 
 > The launcher isn't code-signed yet: on Windows choose "More info, Run anyway"; on macOS right-click the app and choose Open.
 
