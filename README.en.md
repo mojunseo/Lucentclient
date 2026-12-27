@@ -18,7 +18,7 @@ Press **Right Shift** in game to open the menu. Click a module's switch to turn 
 - **Waypoints** (**B**): save places, and the spot where you died, and see them in the world.
 - **Performance**: entity and block entity culling by distance, fewer particles, hide rain and snow, hide decorations such as armor stands.
 - **Other**: chat (timestamps, repeated messages in one line, longer history), scoreboard, ping in the tab list, boss bar, Discord Rich Presence.
-- **Cosmetics**: cloth capes with moving pictures, wings from feathers and dragon skin to ice and clockwork, hats and halos. Flames, auroras and halos glow in the dark. For now only you can see yours.
+- **Cosmetics**: cloth capes with moving pictures, wings from feathers and dragon skin to ice and clockwork, hats and halos. Flames, auroras and halos glow in the dark. Lucent players on the same server see each other's; only a cape you painted yourself stays private to you. You can hide other players' cosmetics on the cosmetics screen.
 
 ## Install
 
@@ -40,11 +40,15 @@ Supports Minecraft **1.21.4 and 26.1 to 26.3**.
 
 Download it from [Releases](https://github.com/mojunseo/Lucentclient/releases): the `.exe` or `.msi` for Windows, or the `.AppImage`, `.deb` or `.rpm` for Linux.
 
-The launcher signs in with your Microsoft account, then installs the game, Fabric, Java and Lucent Client on its own. Pick any Minecraft version from 1.19 on, and add mods from Modrinth: your mod list is shared by every version, and the right file for each version is downloaded when you play. Servers added to the game's multiplayer screen get a button above Play that goes straight into them.
+The launcher signs in with your Microsoft account, then installs the game, Fabric, Java and Lucent Client on its own. Pick any Minecraft version from 1.19 on, and add mods from Modrinth: your mod list is shared by every version, and when you play, the launcher downloads files that fit the version and work together. If a mod needs another one that isn't there, the launcher asks whether to install it before the game starts. Servers added to the game's multiplayer screen get a button above Play that goes straight into them.
 
-On the Servers screen you can host a Minecraft server (vanilla or Fabric) on your own computer, without forwarding any ports. When you open it to friends, the launcher checks your network. If they can get in directly, it opens and closes the port on your router by itself; friends then connect to your internet address (IP), so give it only to people you know. If they can't, the server opens through a relay instead, under an address like `name.puritymc.kr`. The server is open while the launcher is running.
+On the Servers screen you can host a Minecraft server (vanilla, Fabric or Paper) on your own computer, without forwarding any ports. When you open it to friends, they come in through a relay, under an address like `name.puritymc.kr`, and don't see your internet address (IP). The server is open while the launcher is running.
 
 > The launcher isn't code-signed yet: on Windows choose "More info, Run anyway".
+
+## Not an official product
+
+**NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.** Made and run by Lucent. Contact: [lucent@puritymc.kr](mailto:lucent@puritymc.kr), [privacy notice (Korean)](https://puritymc.kr/client/privacy/)
 
 ## License
 
