@@ -18,23 +18,25 @@ Minecraft: Java Edition용 Fabric 클라이언트 모드와 전용 데스크톱 
 - **웨이포인트**(**B**): 원하는 곳이나 죽은 곳을 저장하고 화면에 표시.
 - **성능**: 거리에 따른 엔티티와 블록 엔티티 컬링, 파티클 줄이기, 비와 눈 숨기기, 갑옷 거치대 같은 장식 숨기기.
 - **기타**: 채팅(시각 표시, 같은 말 묶기, 더 긴 기록), 점수판, 플레이어 목록 핑, 보스바, 디스코드 Rich Presence.
-- **치장품**: 무늬가 살아 움직이는 천 망토, 깃털·드래곤·나비·얼음·태엽 같은 여러 날개, 모자, 헤일로. 불꽃과 오로라, 헤일로는 어두운 곳에서 빛납니다. 같은 서버에 있는 Lucent 사용자끼리 서로의 치장이 보이고, 직접 그린 망토만 자신에게만 보입니다. 다른 사람의 치장은 치장품 화면에서 끌 수 있습니다.
+- **치장품**: 무늬가 살아 움직이는 천 망토, 깃털·드래곤·나비·얼음·태엽 같은 여러 날개, 모자, 헤일로. 불꽃과 오로라, 헤일로는 어두운 곳에서 빛납니다. 같은 서버에 있는 Lucent 사용자끼리 서로의 치장이 보입니다. 다른 사람의 치장은 치장품 화면에서 끌 수 있습니다.
 
 ## 설치
 
 ### 모드
 
-Minecraft **1.21.4, 26.1 ~ 26.3**을 지원합니다.
+Minecraft **1.21.4, 1.21.11, 26.1 ~ 26.4.1**을 지원합니다.
 
-1. [Fabric Loader](https://fabricmc.net/use/) 0.19.5 이상과 [Fabric API](https://modrinth.com/mod/fabric-api)를 설치합니다.
+1. [Fabric Loader](https://fabricmc.net/use/) 0.19.5 이상(26.4부터는 0.20.0 이상)과 [Fabric API](https://modrinth.com/mod/fabric-api)를 설치합니다.
 2. [Releases](https://github.com/mojunseo/Lucentclient/releases)에서 사용하는 Minecraft 버전에 맞는 jar를 받아 `mods` 폴더에 넣습니다.
 
 | Minecraft | 파일 |
 |---|---|
 | 1.21.4 | `lucentclient-<버전>+1.21.4.jar` |
+| 1.21.11 | `lucentclient-<버전>+1.21.11.jar` |
 | 26.1, 26.1.1, 26.1.2 | `lucentclient-<버전>+26.1.2.jar` |
 | 26.2 | `lucentclient-<버전>+26.2.jar` |
 | 26.3 | `lucentclient-<버전>+26.3.jar` |
+| 26.4, 26.4.1 | `lucentclient-<버전>+26.4.1.jar` |
 
 ### 런처
 

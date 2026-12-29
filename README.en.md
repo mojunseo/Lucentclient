@@ -18,23 +18,25 @@ Press **Right Shift** in game to open the menu. Click a module's switch to turn 
 - **Waypoints** (**B**): save places, and the spot where you died, and see them in the world.
 - **Performance**: entity and block entity culling by distance, fewer particles, hide rain and snow, hide decorations such as armor stands.
 - **Other**: chat (timestamps, repeated messages in one line, longer history), scoreboard, ping in the tab list, boss bar, Discord Rich Presence.
-- **Cosmetics**: cloth capes with moving pictures, wings from feathers and dragon skin to ice and clockwork, hats and halos. Flames, auroras and halos glow in the dark. Lucent players on the same server see each other's; only a cape you painted yourself stays private to you. You can hide other players' cosmetics on the cosmetics screen.
+- **Cosmetics**: cloth capes with moving pictures, wings from feathers and dragon skin to ice and clockwork, hats and halos. Flames, auroras and halos glow in the dark. Lucent players on the same server see each other's. You can hide other players' cosmetics on the cosmetics screen.
 
 ## Install
 
 ### Mod
 
-Supports Minecraft **1.21.4 and 26.1 to 26.3**.
+Supports Minecraft **1.21.4, 1.21.11 and 26.1 to 26.4.1**.
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer and [Fabric API](https://modrinth.com/mod/fabric-api).
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer (0.20.0 or newer for 26.4) and [Fabric API](https://modrinth.com/mod/fabric-api).
 2. Download the jar for your Minecraft version from [Releases](https://github.com/mojunseo/Lucentclient/releases) and put it in your `mods` folder.
 
 | Minecraft | File |
 |---|---|
 | 1.21.4 | `lucentclient-<version>+1.21.4.jar` |
+| 1.21.11 | `lucentclient-<version>+1.21.11.jar` |
 | 26.1, 26.1.1, 26.1.2 | `lucentclient-<version>+26.1.2.jar` |
 | 26.2 | `lucentclient-<version>+26.2.jar` |
 | 26.3 | `lucentclient-<version>+26.3.jar` |
+| 26.4, 26.4.1 | `lucentclient-<version>+26.4.1.jar` |
 
 ### Launcher
 
